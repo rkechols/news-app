@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Factory News</string>
+    <string name="article_image">Article image</string>
+    <string name="error">Greška</string>
+    <string name="error_message">Ups, došlo je do pogreške.</string>
+    <string name="ok">U REDU</string>
+    <string name="loading_message">Sačekajte, molim vas</string>
+</resources>
