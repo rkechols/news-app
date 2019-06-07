@@ -16,6 +16,13 @@ import ss.virovitica.factorynewskotlin.utility.ErrorDialogFragment.Companion.ERR
 import javax.inject.Inject
 
 class MainActivity : AppCompatActivity(), IMainView {
+    companion object {
+        fun newIntent(context: Context): Intent {
+            val intent = Intent(context, MainActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            return intent
+        }
+    }
     override val context: Context
         get() = this
     private lateinit var presenter: IMainPresenter
@@ -54,12 +61,6 @@ class MainActivity : AppCompatActivity(), IMainView {
     override fun onDestroy() {
         presenter.unsubscribe() //take care of memory leaks
         super.onDestroy()
-    }
-
-    fun newIntent(context: Context): Intent {
-        val intent = Intent(context, MainActivity::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        return intent
     }
 
     //***IMainView***//

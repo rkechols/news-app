@@ -21,6 +21,11 @@ class PagerActivity : AppCompatActivity(), IPagerView {
     companion object {
         private const val EXTRA_ARTICLE_FOCUS_INDEX = "ss.virovitica.factorynewskotlin.activity.pager.PagerActivity.EXTRA_ARTICLE_FOCUS_INDEX"
         private const val KEY_CURRENT_ARTICLE_INDEX = "ss.virovitica.factorynewskotlin.activity.pager.PagerActivity.KEY_CURRENT_ARTICLE_INDEX"
+        fun newIntent(context: Context, articleIndex: Int): Intent {
+            val intent = Intent(context, PagerActivity::class.java)
+            intent.putExtra(EXTRA_ARTICLE_FOCUS_INDEX, articleIndex)
+            return intent
+        }
     }
 
     override val context: Context
@@ -90,12 +95,6 @@ class PagerActivity : AppCompatActivity(), IPagerView {
         val currentArticleIndex = articlePager.currentItem
         outState.putInt(KEY_CURRENT_ARTICLE_INDEX, currentArticleIndex)
         super.onSaveInstanceState(outState)
-    }
-
-    fun newIntent(context: Context, articleIndex: Int): Intent {
-        val intent = Intent(context, PagerActivity::class.java)
-        intent.putExtra(EXTRA_ARTICLE_FOCUS_INDEX, articleIndex)
-        return intent
     }
 
     override fun setArticles(articles: Array<Article>) {

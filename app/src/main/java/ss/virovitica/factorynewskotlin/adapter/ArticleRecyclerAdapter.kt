@@ -48,7 +48,7 @@ class ArticleRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Article
          * @param view the view being clicked
          */
         override fun onClick(view: View) {
-            val intent = PagerActivity.newIntent(mContext, mIndex) //TODO
+            val intent = PagerActivity.newIntent(mContext, mIndex)
             mContext.startActivity(intent)
         }
 
