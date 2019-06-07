@@ -2,6 +2,7 @@
   <dictionary name="Neven">
     <words>
       <w>gson</w>
+      <w>interactor</w>
     </words>
   </dictionary>
 </component>
