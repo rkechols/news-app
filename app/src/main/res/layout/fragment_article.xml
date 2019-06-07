@@ -26,7 +26,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/large_text"
                 android:textStyle="bold"
-                android:id="@+id/title_text"/>
+                android:id="@+id/titleText"/>
 
             <TextView
                 android:layout_width="match_parent"

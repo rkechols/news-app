@@ -12,5 +12,4 @@ class MainModule {
     fun providePresenter(presenter: MainPresenter): IMainPresenter = presenter
     @Provides @PerActivity
     fun provideInteractor(presenter: MainInteractor): IMainInteractor = presenter
-    //TODO: adapter
 }

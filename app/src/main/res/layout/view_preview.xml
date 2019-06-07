@@ -9,7 +9,7 @@
     <ImageView
             android:layout_width="@dimen/preview_image_size"
             android:layout_height="@dimen/preview_image_size"
-            android:id="@+id/image_preview"
+            android:id="@+id/imagePreview"
             android:scaleType="centerCrop"
             android:layout_alignParentStart="true"
             android:layout_alignParentLeft="true"
@@ -18,9 +18,9 @@
     <TextView
             android:layout_width="match_parent"
             android:layout_height="@dimen/preview_text_size"
-            android:id="@+id/title_text"
-            android:layout_toEndOf="@id/image_preview"
-            android:layout_toRightOf="@id/image_preview"
+            android:id="@+id/titleText"
+            android:layout_toEndOf="@id/imagePreview"
+            android:layout_toRightOf="@id/imagePreview"
             android:padding="@dimen/small_margin"
             android:textSize="@dimen/large_text"
             android:lines="3"

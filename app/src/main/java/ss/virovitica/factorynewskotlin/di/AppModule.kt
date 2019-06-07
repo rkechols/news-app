@@ -13,5 +13,4 @@ class AppModule(private val mNewsApp: NewsApp) {
     internal fun provideMainModule(): MainModule = MainModule()
     @Provides @Singleton
     internal fun providePagerModule(): PagerModule = PagerModule()
-    //TODO: database
 }
