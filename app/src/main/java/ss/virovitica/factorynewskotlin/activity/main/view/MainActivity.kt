@@ -1,4 +1,4 @@
-package ss.virovitica.factorynewskotlin.activity.main
+package ss.virovitica.factorynewskotlin.activity.main.view
 
 import android.app.ProgressDialog
 import android.content.Context
@@ -9,6 +9,7 @@ import android.support.v7.widget.LinearLayoutManager
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_main.*
 import ss.virovitica.factorynewskotlin.R
+import ss.virovitica.factorynewskotlin.activity.main.presenter.IMainPresenter
 import ss.virovitica.factorynewskotlin.adapter.ArticleRecyclerAdapter
 import ss.virovitica.factorynewskotlin.model.Article
 import ss.virovitica.factorynewskotlin.utility.ErrorDialogFragment

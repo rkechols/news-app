@@ -1,4 +1,4 @@
-package ss.virovitica.factorynewskotlin.activity.main
+package ss.virovitica.factorynewskotlin.activity.main.view
 
 import ss.virovitica.factorynewskotlin.model.Article
 import ss.virovitica.factorynewskotlin.utility.IView

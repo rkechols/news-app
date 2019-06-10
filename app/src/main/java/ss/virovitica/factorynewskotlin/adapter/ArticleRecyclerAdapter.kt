@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import com.bumptech.glide.Glide
 import kotlinx.android.synthetic.main.view_preview.view.*
 import ss.virovitica.factorynewskotlin.R
-import ss.virovitica.factorynewskotlin.activity.pager.PagerActivity
+import ss.virovitica.factorynewskotlin.activity.pager.view.PagerActivity
 import ss.virovitica.factorynewskotlin.di.PerActivity
 import ss.virovitica.factorynewskotlin.model.Article
 import javax.inject.Inject

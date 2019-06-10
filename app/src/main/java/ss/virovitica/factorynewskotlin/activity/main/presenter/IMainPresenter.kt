@@ -1,4 +1,4 @@
-package ss.virovitica.factorynewskotlin.activity.main
+package ss.virovitica.factorynewskotlin.activity.main.presenter
 
 import ss.virovitica.factorynewskotlin.utility.IPresenter
 

@@ -1,8 +1,8 @@
 package ss.virovitica.factorynewskotlin.utility
 
 import android.os.Handler
-import ss.virovitica.factorynewskotlin.activity.main.IMainPresenter
-import ss.virovitica.factorynewskotlin.activity.pager.IPagerPresenter
+import ss.virovitica.factorynewskotlin.activity.main.presenter.IMainPresenter
+import ss.virovitica.factorynewskotlin.activity.pager.presenter.IPagerPresenter
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -10,6 +10,7 @@ import javax.inject.Singleton
 class Refresher @Inject constructor() {
     companion object {
         private const val REFRESH_RATE_MS : Long = 1000*60*5
+        //proučiti kako se na retrofit napravi refresh
     }
 
     private var isRunning = false

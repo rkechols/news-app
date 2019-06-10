@@ -1,4 +1,4 @@
-package ss.virovitica.factorynewskotlin.activity.pager
+package ss.virovitica.factorynewskotlin.activity.pager.view
 
 import android.app.ProgressDialog
 import android.content.Context
@@ -10,7 +10,8 @@ import android.view.MenuItem
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_pager.*
 import ss.virovitica.factorynewskotlin.R
-import ss.virovitica.factorynewskotlin.activity.main.MainActivity
+import ss.virovitica.factorynewskotlin.activity.main.view.MainActivity
+import ss.virovitica.factorynewskotlin.activity.pager.presenter.IPagerPresenter
 import ss.virovitica.factorynewskotlin.adapter.ArticlePagerAdapter
 import ss.virovitica.factorynewskotlin.model.Article
 import ss.virovitica.factorynewskotlin.utility.ErrorDialogFragment
@@ -19,8 +20,8 @@ import javax.inject.Inject
 
 class PagerActivity : AppCompatActivity(), IPagerView {
     companion object {
-        private const val EXTRA_ARTICLE_FOCUS_INDEX = "ss.virovitica.factorynewskotlin.activity.pager.PagerActivity.EXTRA_ARTICLE_FOCUS_INDEX"
-        private const val KEY_CURRENT_ARTICLE_INDEX = "ss.virovitica.factorynewskotlin.activity.pager.PagerActivity.KEY_CURRENT_ARTICLE_INDEX"
+        private const val EXTRA_ARTICLE_FOCUS_INDEX = "ss.virovitica.factorynewskotlin.activity.pager.view.PagerActivity.EXTRA_ARTICLE_FOCUS_INDEX"
+        private const val KEY_CURRENT_ARTICLE_INDEX = "ss.virovitica.factorynewskotlin.activity.pager.view.PagerActivity.KEY_CURRENT_ARTICLE_INDEX"
         fun newIntent(context: Context, articleIndex: Int): Intent {
             val intent = Intent(context, PagerActivity::class.java)
             intent.putExtra(EXTRA_ARTICLE_FOCUS_INDEX, articleIndex)

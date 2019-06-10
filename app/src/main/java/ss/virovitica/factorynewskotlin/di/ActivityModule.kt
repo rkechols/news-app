@@ -2,8 +2,8 @@ package ss.virovitica.factorynewskotlin.di
 
 import dagger.Module
 import dagger.android.ContributesAndroidInjector
-import ss.virovitica.factorynewskotlin.activity.main.MainActivity
-import ss.virovitica.factorynewskotlin.activity.pager.PagerActivity
+import ss.virovitica.factorynewskotlin.activity.main.view.MainActivity
+import ss.virovitica.factorynewskotlin.activity.pager.view.PagerActivity
 
 @Module
 abstract class ActivityModule {

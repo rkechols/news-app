@@ -13,15 +13,17 @@
             android:supportsRtl="true"
             android:fullBackupContent="true"
             android:theme="@style/AppTheme" >
-        <activity android:name=".activity.main.MainActivity"
-                  android:launchMode="singleTask">
+        <activity android:name=".activity.main.view.MainActivity"
+                  android:launchMode="singleTask"
+                  android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".activity.pager.PagerActivity"
-                  android:theme="@style/AppThemeNoActionBar">
+        <activity android:name=".activity.pager.view.PagerActivity"
+                  android:theme="@style/AppThemeNoActionBar"
+                  android:screenOrientation="portrait">
         </activity>
     </application>
 
