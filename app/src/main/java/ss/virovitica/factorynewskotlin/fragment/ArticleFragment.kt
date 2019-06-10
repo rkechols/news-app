@@ -5,9 +5,11 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import com.bumptech.glide.Glide
 import dagger.android.support.AndroidSupportInjection
 import kotlinx.android.synthetic.main.fragment_article.*
+import org.jetbrains.anko.find
 import ss.virovitica.factorynewskotlin.R
 import ss.virovitica.factorynewskotlin.model.Article
 
@@ -38,9 +40,9 @@ class ArticleFragment: Fragment() {
         val v = inflater.inflate(R.layout.fragment_article, container, false)
         //grab the views
         //load the article image and text
-        Glide.with(this).load(mArticle.urlToImage).into(topImage)
-        titleText.text = mArticle.title
-        bodyText.text = mArticle.description
+        Glide.with(this).load(mArticle.urlToImage).into(v.find(R.id.topImage))
+        (v.find(R.id.titleText) as TextView).text = mArticle.title
+        (v.find(R.id.bodyText) as TextView).text = mArticle.description
         return v
     }
 }

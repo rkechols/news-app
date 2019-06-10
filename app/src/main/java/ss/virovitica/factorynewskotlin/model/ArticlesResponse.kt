@@ -12,5 +12,5 @@ open class ArticlesResponse: RealmObject() {
         private set
     private lateinit var articles: RealmList<Article>
 
-    fun getArticles(): Array<Article> = articles.toArray() as Array<Article>
+    fun getArticles(): Array<Article> = articles.toTypedArray()
 }
