@@ -21,6 +21,5 @@ class PagerPresenter @Inject constructor(private val view: IPagerView, private v
     }
 
     override fun onSuccess(result: Array<Article>) = view.setArticles(result)
-
     override fun onError() = view.showErrorDialog()
 }

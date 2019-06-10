@@ -30,17 +30,17 @@ class PagerActivity : AppCompatActivity(), IPagerView {
 
     override val context: Context
         get() = this
-    private lateinit var mPresenter: IPagerPresenter
-    private lateinit var mAdapter: ArticlePagerAdapter
-    private var mStartPageIndex = -1
-    private var mIsNew: Boolean = false
-    private var mIsVisible: Boolean = false
-    private var mProgressDialog: ProgressDialog? = null
-    private var mDialogIsShown: Boolean = false
+    private lateinit var presenter: IPagerPresenter
+    private lateinit var adapter: ArticlePagerAdapter
+    private var startPageIndex = -1
+    private var isNew: Boolean = false
+    private var isThisVisible: Boolean = false
+    private var progressDialog: ProgressDialog? = null
+    private var dialogIsShown: Boolean = false
 
     @Inject
-    fun inject(presenter: IPagerPresenter) {
-        mPresenter = presenter
+    fun inject(presenterIn: IPagerPresenter) {
+        presenter = presenterIn
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,24 +54,24 @@ class PagerActivity : AppCompatActivity(), IPagerView {
         articlePager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrollStateChanged(i: Int) {}
             override fun onPageScrolled(i: Int, v: Float, i1: Int) {}
-            override fun onPageSelected(i: Int) = mPresenter.setTitle(i)
+            override fun onPageSelected(i: Int) = presenter.setTitle(i)
         })
         //set up the adapter
-        mAdapter = ArticlePagerAdapter(supportFragmentManager)
-        articlePager.adapter = mAdapter
+        adapter = ArticlePagerAdapter(supportFragmentManager)
+        articlePager.adapter = adapter
         //read the info from the intent of what article we want to show first
         val intent = intent
         if (intent != null) {
-            mStartPageIndex = intent.getIntExtra(EXTRA_ARTICLE_FOCUS_INDEX, 0)
+            startPageIndex = intent.getIntExtra(EXTRA_ARTICLE_FOCUS_INDEX, 0)
             intent.removeExtra(EXTRA_ARTICLE_FOCUS_INDEX)
         }
-        mIsNew = true
-        mPresenter.fetchArticles()
+        isNew = true
+        presenter.fetchArticles()
     }
 
     override fun onResume() {
         super.onResume()
-        mIsVisible = true
+        isThisVisible = true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -82,12 +82,12 @@ class PagerActivity : AppCompatActivity(), IPagerView {
     }
 
     override fun onPause() {
-        mIsVisible = false
+        isThisVisible = false
         super.onPause()
     }
 
     override fun onDestroy() {
-        mPresenter.finish()
+        presenter.finish()
         super.onDestroy()
     }
 
@@ -98,11 +98,11 @@ class PagerActivity : AppCompatActivity(), IPagerView {
     }
 
     override fun setArticles(articles: Array<Article>) {
-        mAdapter.articles = articles
-        mAdapter.notifyDataSetChanged()
-        if (mIsNew) { //if the article was newly created from a click in the MainActivity, select the article clicked
-            articlePager.currentItem = mStartPageIndex
-            mIsNew = false
+        adapter.articles = articles
+        adapter.notifyDataSetChanged()
+        if (isNew) { //if the article was newly created from a click in the MainActivity, select the article clicked
+            articlePager.currentItem = startPageIndex
+            isNew = false
         }
     }
 
@@ -116,20 +116,20 @@ class PagerActivity : AppCompatActivity(), IPagerView {
     }
 
     override fun showLoadingDialog() {
-        if (mIsVisible) {
-            mProgressDialog = ProgressDialog(this)
-            mProgressDialog?.setMessage(getString(R.string.loading_message))
-            mProgressDialog?.isIndeterminate = false
-            mProgressDialog?.setCancelable(false)
-            mProgressDialog?.show()
-            mDialogIsShown = true
+        if (isThisVisible) {
+            progressDialog = ProgressDialog(this)
+            progressDialog?.setMessage(getString(R.string.loading_message))
+            progressDialog?.isIndeterminate = false
+            progressDialog?.setCancelable(false)
+            progressDialog?.show()
+            dialogIsShown = true
         }
     }
 
     override fun hideLoadingDialog() {
-        if (mDialogIsShown) {
-            mProgressDialog?.hide()
-            mProgressDialog = null
+        if (dialogIsShown) {
+            progressDialog?.hide()
+            progressDialog = null
         }
     }
 }

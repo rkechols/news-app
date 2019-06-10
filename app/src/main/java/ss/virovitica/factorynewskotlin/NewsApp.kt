@@ -19,11 +19,11 @@ class NewsApp: Application(), HasActivityInjector, HasSupportFragmentInjector {
             private set
     }
 
-    @Inject lateinit var mDispatchingAndroidActivityInjector: DispatchingAndroidInjector<Activity>
-    @Inject lateinit var mDispatchingAndroidFragmentInjector: DispatchingAndroidInjector<Fragment>
+    @Inject lateinit var dispatchingAndroidActivityInjector: DispatchingAndroidInjector<Activity>
+    @Inject lateinit var dispatchingAndroidFragmentInjector: DispatchingAndroidInjector<Fragment>
 
-    override fun activityInjector(): AndroidInjector<Activity> = mDispatchingAndroidActivityInjector
-    override fun supportFragmentInjector(): AndroidInjector<Fragment> = mDispatchingAndroidFragmentInjector
+    override fun activityInjector(): AndroidInjector<Activity> = dispatchingAndroidActivityInjector
+    override fun supportFragmentInjector(): AndroidInjector<Fragment> = dispatchingAndroidFragmentInjector
 
     override fun onCreate() {
         super.onCreate()

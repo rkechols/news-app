@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import dagger.android.support.AndroidSupportInjection
-import kotlinx.android.synthetic.main.fragment_article.*
 import org.jetbrains.anko.find
 import ss.virovitica.factorynewskotlin.R
 import ss.virovitica.factorynewskotlin.model.Article
@@ -25,13 +24,13 @@ class ArticleFragment: Fragment() {
         }
     }
 
-    private lateinit var mArticle: Article
+    private lateinit var article: Article
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidSupportInjection.inject(this)
         val args = arguments
         if (args != null) {
-            mArticle = args.getParcelable(KEY_ARTICLE) ?: Article()
+            article = args.getParcelable(KEY_ARTICLE) ?: Article()
         }
         super.onCreate(savedInstanceState)
     }
@@ -40,9 +39,9 @@ class ArticleFragment: Fragment() {
         val v = inflater.inflate(R.layout.fragment_article, container, false)
         //grab the views
         //load the article image and text
-        Glide.with(this).load(mArticle.urlToImage).into(v.find(R.id.topImage))
-        (v.find(R.id.titleText) as TextView).text = mArticle.title
-        (v.find(R.id.bodyText) as TextView).text = mArticle.description
+        Glide.with(this).load(article.urlToImage).into(v.find(R.id.topImage))
+        (v.find(R.id.titleText) as TextView).text = article.title
+        (v.find(R.id.bodyText) as TextView).text = article.description
         return v
     }
 }

@@ -1,4 +1,3 @@
 package ss.virovitica.factorynewskotlin.utility
 
-interface IPresenter {
-}
+interface IPresenter

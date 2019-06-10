@@ -51,7 +51,5 @@ class ArticleRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Article
             val intent = PagerActivity.newIntent(mContext, mIndex)
             mContext.startActivity(intent)
         }
-
-
     }
 }

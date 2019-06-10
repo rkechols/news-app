@@ -7,7 +7,7 @@ import io.realm.RealmObject
 open class Article(): RealmObject(), Parcelable {
     companion object {
         @JvmField
-        internal val CREATOR: Parcelable.Creator<Article> = object : Parcelable.Creator<Article> { //for Parcelable
+        internal val CREATOR: Parcelable.Creator<Article> = object: Parcelable.Creator<Article> { //for Parcelable
             override fun createFromParcel(parcel: Parcel): Article = Article(parcel)
             override fun newArray(size: Int): Array<Article?> = arrayOfNulls(size)
         }
